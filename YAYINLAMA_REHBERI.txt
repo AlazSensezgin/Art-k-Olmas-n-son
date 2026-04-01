@@ -1,0 +1,68 @@
+
+==========================================================================
+🌱 ATIĞINI DEĞERLENDİR - GÜVENLİK VE YAYINLAMA REHBERİ 🌱
+==========================================================================
+
+Tebrikler! Projenizi paylaşma aşamasına geldiniz.
+Bu rehberde, projenizi GitHub Pages'te yayınlamayı ve API anahtarınızı nasıl güvenceye alacağınızı anlatacağız.
+
+⚠️ ÖNEMLİ BİLGİ:
+Bu proje "Sunucusuz (Client-Side)" bir web sitesidir. Bu yüzden API anahtarı, sitenize giren kişilerin tarayıcısında çalışır.
+Anahtarınızın çalınsa bile başkaları tarafından kullanılmasını engellemek için AŞAĞIDAKİ "ADIM 0"I MUTLAKA YAPINIZ.
+
+==========================================================================
+ADIM 0: API ANAHTARINI KISITLAMA (GÜVENLİK) - ÇOK ÖNEMLİ
+==========================================================================
+Anahtarınızın sadece sizin sitenizde çalışmasını sağlamak için:
+
+1. https://aistudio.google.com/app/apikey adresine gidin.
+2. Kullanmakta olduğunuz API anahtarının üzerine tıklayın.
+3. Açılan sayfada "Edit API key" veya "API key settings" benzeri bir buton göreceksiniz. Sizi "Google Cloud Console" ekranına yönlendirecektir.
+4. "Application restrictions" (Uygulama kısıtlamaları) bölümünde **"Websites"** seçeneğini seçin.
+5. "Website restrictions" bölümüne şu iki adresi ekleyin:
+   
+   - Kendi bilgisayarınızda test etmek için:
+     http://localhost:5173/*
+   
+   - Yayınlayacağınız site için (Örnek):
+     https://kullaniciadiniz.github.io/*
+     (Not: GitHub kullanıcı adınızı ve repo adınızı doğru yazdığınızdan emin olun. Sonuna /* koymayı unutmayın.)
+
+6. "Save" (Kaydet) butonuna basın.
+
+ARTIK GÜVENDESİNİZ! Anahtarınız kodun içinde görünse bile, başka bir web sitesinde veya bilgisayarda çalışmayacaktır. Sadece sizin belirlediğiniz adreslerde çalışır.
+
+==========================================================================
+ADIM 1: GITHUB PAGES İLE YAYINLAMA (ÜCRETSİZ)
+==========================================================================
+
+1. KODU HAZIRLAYIN (BUILD)
+--------------------------
+1. Proje klasöründe terminali açın.
+2. `.env` dosyasında API anahtarınızın doğru olduğundan emin olun.
+3. Şu komutu çalıştırın:
+   
+   npm run build
+
+4. Bu işlem `dist` adında bir klasör oluşturur. Bu klasör sitenizin son halidir.
+
+2. GITHUB'A YÜKLEME
+--------------------------
+1. www.github.com adresine gidip yeni bir Repository oluşturun (Örn: atigini-degerlendir). "Public" seçebilirsiniz.
+2. Repository oluşturulduktan sonra "uploading an existing file" linkine tıklayın.
+3. Bilgisayarınızdaki `dist` klasörünün **İÇİNDEKİ** tüm dosyaları (assets klasörü, index.html vb.) sürükleyip GitHub'a bırakın.
+   (DİKKAT: `dist` klasörünün kendisini değil, içindekileri atın.)
+4. "Commit changes" butonuna basın.
+
+3. SİTEYİ AKTİF ETME
+--------------------------
+1. GitHub reponuzda "Settings" -> "Pages" menüsüne gidin.
+2. "Branch" kısmını "main" seçin ve "Save" deyin.
+3. 1-2 dakika sonra sayfanın üst kısmında sitenizin linki belirecektir.
+   (Örn: https://kullaniciadi.github.io/atigini-degerlendir/)
+
+4. SON KONTROL
+--------------------------
+Size verilen linke tıklayın. Eğer "Adım 0"da bu linki Google Console'a eklediyseniz, yapay zeka sorunsuz çalışacaktır.
+
+Başarılar!

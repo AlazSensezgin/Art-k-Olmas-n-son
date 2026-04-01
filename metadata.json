@@ -1,0 +1,7 @@
+{
+  "name": "Atığını Değerlendir",
+  "description": "Evsel atıklar için yaratıcı ve sürdürülebilir yeniden kullanım fikirleri bulun. Bu web sitesi bir TÜBİTAK projesi için tasarlanmıştır.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
